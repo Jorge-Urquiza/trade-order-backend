@@ -1,6 +1,20 @@
+import fs from 'node:fs';
 import { DataSource } from 'typeorm';
 import { TradeOrderEntity } from '../entities/trade-order.entity';
 import { env } from './env';
+
+function buildSslConfig(): { ca?: string; rejectUnauthorized: boolean } | undefined {
+  if (!env.db.sslEnabled) {
+    return undefined;
+  }
+
+  const ca = env.db.sslCaPath ? fs.readFileSync(env.db.sslCaPath, 'utf8') : undefined;
+
+  return {
+    ca,
+    rejectUnauthorized: env.db.sslRejectUnauthorized
+  };
+}
 
 export const appDataSource = new DataSource({
   type: 'mysql',
@@ -11,7 +25,8 @@ export const appDataSource = new DataSource({
   database: env.db.name,
   entities: [TradeOrderEntity],
   synchronize: env.db.synchronize,
-  logging: env.db.logging
+  logging: env.db.logging,
+  ssl: buildSslConfig()
 });
 
 export async function initializeDatabase(): Promise<DataSource> {

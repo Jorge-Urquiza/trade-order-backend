@@ -12,6 +12,9 @@ interface EnvConfig {
     password: string;
     synchronize: boolean;
     logging: boolean;
+    sslEnabled: boolean;
+    sslCaPath: string;
+    sslRejectUnauthorized: boolean;
   };
 }
 
@@ -32,7 +35,10 @@ export const env = {
     user: process.env.DB_USER ?? 'user',
     password: process.env.DB_PASSWORD ?? 'root',
     synchronize: toBoolean(process.env.DB_SYNCHRONIZE, true),
-    logging: toBoolean(process.env.DB_LOGGING, false)
+    logging: toBoolean(process.env.DB_LOGGING, false),
+    sslEnabled: toBoolean(process.env.DB_SSL_ENABLED, false),
+    sslCaPath: process.env.DB_SSL_CA_PATH ?? '',
+    sslRejectUnauthorized: toBoolean(process.env.DB_SSL_REJECT_UNAUTHORIZED, true)
   }
 } satisfies EnvConfig;
 

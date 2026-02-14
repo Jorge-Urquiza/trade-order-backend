@@ -7,6 +7,10 @@ export function notFoundHandler(req: Request, _res: Response, next: NextFunction
 
 export function errorHandler(err: unknown, _req: Request, res: Response, _next: NextFunction): void {
   if (err instanceof AppError) {
+    if (err.statusCode >= 500) {
+      console.error('[APP_ERROR]', err);
+    }
+
     res.status(err.statusCode).json({
       error: {
         code: err.code,
@@ -16,6 +20,8 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
     });
     return;
   }
+
+  console.error('[UNHANDLED_ERROR]', err);
 
   res.status(500).json({
     error: {

@@ -2,10 +2,9 @@
 
 ## Stack
 - Node.js + Express + TypeScript
-- `class-validator` + `class-transformer`
 - TypeORM + MySQL
 - Swagger en `/docs`
-- Jest + Supertest
+- Jest
 
 
 ## Instalación
@@ -18,16 +17,6 @@ Copia variables de entorno:
 ```bash
 cp .env.example .env
 ```
-
-Variables usadas:
-- `PORT` (default `3000`)
-- `DB_HOST`
-- `DB_PORT`
-- `DB_NAME`
-- `DB_USER`
-- `DB_PASSWORD`
-- `DB_SYNCHRONIZE` (default `true` para desarrollo)
-- `DB_LOGGING` (default `false`)
 
 Asegúrate de tener creada la base de datos:
 ```sql
@@ -50,7 +39,6 @@ npm start
 npm test
 ```
 
-Nota: Los tests unitarios/controlador usan un repositorio mock para ejecutarse sin depender de MySQL.
 
 ## Documentación Swagger
 - `http://localhost:3000/docs`
@@ -113,23 +101,6 @@ Eliminar (soft delete):
 curl -X DELETE http://localhost:3000/trade-orders/<ORDER_ID>
 ```
 
-## Reglas de negocio implementadas
-- `amount > 0` y max 2 decimales
-- `price` max 5 decimales
-- `side`, `type`, `pair` con enums válidos en create
-- `status` no se acepta en `POST /trade-orders`; siempre inicia en `open`
-- `status` solo puede cambiarse en `PUT /trade-orders/:id`
-- `pair` soportados: `BTCUSD`, `EURUSD`, `ETHUSD`
-- Precios de mercado hardcoded:
-  - BTCUSD: `100150.4`
-  - EURUSD: `1.035`
-  - ETHUSD: `3310`
-- Validación por tipo:
-  - LIMIT buy: `price < market`
-  - LIMIT sell: `price > market`
-  - STOP buy: `price > market`
-  - STOP sell: `price < market`
-  - MARKET: `price` opcional; siempre se usa y guarda el precio de mercado actual
 
 ## Formato de error
 ```json
